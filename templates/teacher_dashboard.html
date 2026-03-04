@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome {{ teacher_name }}</h2>
+<a href="/logout">Logout</a>
+
+<hr>
+
+<h3>Add Availability</h3>
+
+<form action="/add_availability" method="POST">
+    <input type="date" name="date" required>
+    <br><br>
+
+    <select name="slots" multiple size="10" required>
+        {% for slot in time_slots %}
+            <option value="{{ slot }}">{{ slot }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+    <button type="submit">Add Selected Slots</button>
+</form>
+
+<hr>
+
+<h3>Your Added Slots</h3>
+
+{% if slots %}
+    {% for slot in slots %}
+        <div class="card">
+            <strong>Date:</strong> {{ slot[0] }} <br>
+            <strong>Time:</strong> {{ slot[1] }} - {{ slot[2] }}
+            <br><br>
+            <a href="/delete_slot/{{ slot[0] }}/{{ slot[1] }}" class="btn btn-reject">
+                Remove
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No slots added yet.</p>
+{% endif %}
+
+<hr>
+
+<h3>Booked Appointments</h3>
+
+{% if appointments %}
+    {% for appt in appointments %}
+        <div class="card">
+
+            <strong>Name:</strong> {{ appt[1] }} <br>
+            <strong>Semester:</strong> {{ appt[2] }} <br>
+            <strong>Department:</strong> {{ appt[3] }} <br>
+            <strong>Date:</strong> {{ appt[4] }} <br>
+            <strong>Time:</strong> {{ appt[5] }} <br>
+
+            <strong>Status:</strong>
+            {% if appt[6] == "Pending" %}
+                <span class="status pending">Pending</span>
+                <br><br>
+                <a href="/accept/{{ appt[0] }}" class="btn btn-approve">Approve</a>
+                <a href="/reject/{{ appt[0] }}" class="btn btn-reject">Reject</a>
+
+            {% elif appt[6] == "Approved" %}
+                <span class="status approved">Approved</span>
+
+            {% elif appt[6] == "Rejected" %}
+                <span class="status rejected">Rejected</span>
+            {% endif %}
+
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No appointments booked yet.</p>
+{% endif %}
+
+{% endblock %}

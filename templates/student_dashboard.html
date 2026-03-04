@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome {{ student_name }}</h2>
+<a href="/logout">Logout</a>
+
+<hr>
+
+<h3>Available Teachers</h3>
+
+{% if teachers %}
+    {% for teacher in teachers %}
+        <div class="card">
+            <strong>Teacher:</strong> {{ teacher[0] }}
+            <br><br>
+            <a href="/view_slots/{{ teacher[1] }}" class="btn btn-approve">
+                View Slots
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No teachers available right now.</p>
+{% endif %}
+
+<hr>
+
+<h3>Your Booked Appointments</h3>
+
+{% if appointments %}
+    {% for appt in appointments %}
+        <div class="card">
+
+            <strong>Teacher:</strong> {{ appt[1] }} <br>
+            <strong>Date:</strong> {{ appt[2] }} <br>
+            <strong>Time:</strong> {{ appt[3] }} <br>
+
+            <strong>Status:</strong>
+
+            {% if appt[4] == "Pending" %}
+                <span class="status pending">Pending</span>
+                <br><br>
+                <a href="/cancel/{{ appt[0] }}" class="btn btn-cancel">
+                    Cancel
+                </a>
+
+            {% elif appt[4] == "Approved" %}
+                <span class="status approved">Approved</span>
+
+            {% elif appt[4] == "Rejected" %}
+                <span class="status rejected">Rejected</span>
+            {% endif %}
+
+        </div>
+    {% endfor %}
+{% else %}
+    <p>You have not booked any appointments yet.</p>
+{% endif %}
+
+{% endblock %}

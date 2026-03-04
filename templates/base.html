@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher's Appointment Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="main-container">
+
+        <!-- Main Heading -->
+        <h1 class="main-heading">
+            TEACHER'S APPOINTMENT BOOKING
+        </h1>
+
+        <!-- Quote -->
+        <p class="quote">
+            “Your time. Your teacher. Your appointment.”
+        </p>
+
+        <!-- Page Content -->
+        <div class="content-box">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+
+</body>
+</html>

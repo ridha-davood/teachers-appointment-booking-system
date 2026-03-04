@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Register</h2>
+
+<form method="POST">
+
+    <input type="text" name="username" placeholder="Username" required>
+
+    <input type="password" name="password" placeholder="Password" required>
+
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+    <select name="role" id="role" onchange="showFields()" required>
+        <option value="">Select Role</option>
+        <option value="Student">Student</option>
+        <option value="Teacher">Teacher</option>
+    </select>
+
+    <input type="text" name="name" placeholder="Full Name" required>
+
+    <!-- STUDENT FIELDS -->
+    <div id="studentFields" style="display:none;">
+
+        <select name="semester">
+            <option value="">Select Semester</option>
+            <option value="S1">S1</option>
+            <option value="S2">S2</option>
+            <option value="S3">S3</option>
+            <option value="S4">S4</option>
+            <option value="S5">S5</option>
+            <option value="S6">S6</option>
+            <option value="S7">S7</option>
+            <option value="S8">S8</option>
+        </select>
+
+        <select name="student_department">
+            <option value="">Select Department</option>
+            <option value="CSE-A">CSE-A</option>
+            <option value="CSE-B">CSE-B</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="CIVIL">CIVIL</option>
+        </select>
+
+    </div>
+
+    <!-- TEACHER FIELDS -->
+    <div id="teacherFields" style="display:none;">
+
+        <select name="teacher_department">
+            <option value="">Select Department</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="CIVIL">CIVIL</option>
+        </select>
+
+        <input type="text" name="subject" placeholder="Subject">
+
+    </div>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<script>
+function showFields() {
+    var role = document.getElementById("role").value;
+
+    document.getElementById("studentFields").style.display =
+        role === "Student" ? "block" : "none";
+
+    document.getElementById("teacherFields").style.display =
+        role === "Teacher" ? "block" : "none";
+}
+</script>
+
+<p>Already have an account? <a href="/login">Login</a></p>
+
+{% endblock %}

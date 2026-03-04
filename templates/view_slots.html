@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Available Slots for {{ teacher_name }}</h2>
+
+<hr>
+
+{% if slots %}
+    {% for slot in slots %}
+        <div style="margin:10px 0;">
+            <strong>Date:</strong> {{ slot[0] }} <br>
+            <strong>Time:</strong> {{ slot[1] }} - {{ slot[2] }}
+
+            <br><br>
+
+            <a href="/book_slot/{{ teacher_username }}/{{ slot[0] }}/{{ slot[1] }}"
+               style="background:#2a5b8d; color:white; padding:5px 10px; text-decoration:none;">
+               Book
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No slots available.</p>
+{% endif %}
+
+<br>
+<a href="/student_dashboard">Back</a>
+
+{% endblock %}
